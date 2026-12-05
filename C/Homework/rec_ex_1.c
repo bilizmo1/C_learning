@@ -56,9 +56,15 @@ czy aktualna liczba jest parzysta.
 
 int suma_parzystych_iterative(int n){
 
-    
+    int suma = 0;
 
-    return 0;
+    for (int i = 1 ; i <= n ; i++) {
+        if (i % 2 == 0) {
+            suma = suma + i;
+        }
+    }
+
+    return suma;
 }
 
 
@@ -68,11 +74,16 @@ int suma_parzystych_recursive(int n){
 
     // Warunek bazowy
 
+    if (n < 1) {
+        return 0;
+    }
 
     // Krok rekurencyjny
 
-
-    return 0;
+    if (n % 2 == 0) {
+        return n + suma_parzystych_recursive(n - 1);
+    }
+    return suma_parzystych_recursive(n - 1);
 }
 
 
@@ -103,9 +114,13 @@ Wynik: 0
 
 int suma_kwadratow_iterative(int n){
 
-    
+    int suma = 0;
 
-    return 0;
+    for(int i = 1 ; i <= n ; i++) {
+            suma = suma + i * i;
+    }
+
+    return suma;
 }
 
 
@@ -115,11 +130,13 @@ int suma_kwadratow_recursive(int n){
 
     // Warunek bazowy
 
+    if (n < 1) {
+        return 0;
+    }
 
     // Krok rekurencyjny
 
-
-    return 0;
+    return n * n + suma_kwadratow_recursive(n - 1);
 }
 
 
@@ -159,9 +176,16 @@ rowniez dla a = 0.
 
 int potega_iterative(int a, int n){
 
-    
+    if (n == 0) {
+        return 1;
+    }
 
-    return 0;
+    int wynik = 1;
+    for (int i = 1 ; i <= n ; i++) {
+        wynik = wynik * a;
+    }
+
+    return wynik;
 }
 
 
@@ -171,11 +195,13 @@ int potega_recursive(int a, int n){
 
     // Warunek bazowy
 
+    if (n == 0) {
+        return 1;
+    }
 
     // Krok rekurencyjny
 
-
-    return 0;
+    return a * potega_recursive(a, n - 1);
 }
 
 
@@ -212,9 +238,13 @@ Wynik: 0
 
 int mnozenie_iterative(int a, int b){
 
-    
+    int wynik = 0;
 
-    return 0;
+    for (int i = 1 ; i <= b ; i++) {
+        wynik = wynik + a;
+    }
+
+    return wynik;
 }
 
 
@@ -224,11 +254,13 @@ int mnozenie_recursive(int a, int b){
 
     // Warunek bazowy
 
+    if (b < 1) {
+        return 0;
+    }
 
     // Krok rekurencyjny
 
-
-    return 0;
+    return a + mnozenie_recursive(a, b - 1);
 }
 
 
@@ -261,7 +293,9 @@ Dla n = 0 funkcje nie powinny nic wypisywac.
 
 void wypisz_malejaco_iterative(int n){
 
-    
+    for (int i = n ; i > 0 ; i--) {
+        printf("%d ", i);
+    }
 
 }
 
@@ -272,12 +306,17 @@ void wypisz_malejaco_recursive(int n){
 
     // Warunek bazowy
 
+    if (n < 1) {
+        return;
+    }
 
     // Wypisanie aktualnej liczby
 
+    printf("%d ", n);
 
     // Krok rekurencyjny
 
+    wypisz_malejaco_recursive(n - 1);
 }
 
 
@@ -315,7 +354,9 @@ wywolaniem rekurencyjnym, czy po nim.
 
 void wypisz_rosnaco_iterative(int n){
 
-    
+    for (int i = 1 ; i <= n ; i++) {
+        printf("%d ", i);
+    }
 
 }
 
@@ -326,11 +367,17 @@ void wypisz_rosnaco_recursive(int n){
 
     // Warunek bazowy
 
+    if (n < 1) {
+        return;
+    }
 
     // Krok rekurencyjny
 
+     wypisz_rosnaco_recursive(n - 1);
 
     // Wypisanie aktualnej liczby
+
+    printf("%d ", n);
 
 }
 
@@ -375,9 +422,16 @@ n / 10 - liczba bez ostatniej cyfry
 
 int iloczyn_cyfr_iterative(int n){
 
-    
+    int iloczyn = 1;
 
-    return 0;
+    do {
+        int ostatnia_cyfra = n % 10;
+        iloczyn = iloczyn * ostatnia_cyfra;
+        n = n / 10;
+    }
+    while (n > 0);
+
+    return iloczyn;
 }
 
 
@@ -387,11 +441,13 @@ int iloczyn_cyfr_recursive(int n){
 
     // Warunek bazowy
 
+    if (n < 1) {
+        return 1;
+    }
 
     // Krok rekurencyjny
 
-
-    return 0;
+    return n % 10 * iloczyn_cyfr_recursive(n / 10);
 }
 
 
@@ -428,9 +484,18 @@ Pamietaj, ze 0 jest cyfra parzysta.
 
 int liczba_cyfr_parzystych_iterative(int n){
 
-    
+    int licznik = 0;
 
-    return 0;
+    do {
+        int ostatnia_cyfra = n % 10;
+        if (ostatnia_cyfra % 2 == 0) {
+            licznik++;
+        }
+        n = n / 10;
+    }
+    while (n > 0);
+
+    return licznik;
 }
 
 
@@ -440,17 +505,23 @@ int liczba_cyfr_parzystych_recursive(int n){
 
     // Warunek bazowy
 
+    if (n < 1) {
+        return 0;
+    }
 
     // Pobranie ostatniej cyfry
 
+    int ostatnia_cyfra = n % 10;
 
     // Sprawdzenie parzystosci
 
+    if (ostatnia_cyfra % 2 == 0) {
+        return 1 + liczba_cyfr_parzystych_recursive(n / 10);
+    }
 
     // Krok rekurencyjny
 
-
-    return 0;
+    return liczba_cyfr_parzystych_recursive(n / 10);
 }
 
 
@@ -494,29 +565,43 @@ Wynik: 1
 
 int liczba_wystapien_iterative(int n, int c){
 
-    
+    int licznik = 0;
 
-    return 0;
+    do {
+        int ostatnia_cyfra = n % 10;
+        if (ostatnia_cyfra == c) {
+            licznik++;
+        }
+        n = n / 10;
+    }
+    while (n > 0);
+
+    return licznik;
 }
 
 
 // ROZWIAZANIE REKURENCYJNE
 
-int liczba_wystapien_recursive(int n, int c){
-
+int liczba_wystapien_recursive(int n, int c) {
     // Warunek bazowy
 
+    if (n < 1) {
+        return 0;
+    }
 
     // Pobranie ostatniej cyfry
 
+    int ostatnia_cyfra = n % 10;
 
     // Porownanie ostatniej cyfry z c
 
+    if (ostatnia_cyfra == c) {
+        return 1 + liczba_wystapien_recursive(n / 10, c);
+    }
 
     // Krok rekurencyjny
 
-
-    return 0;
+    return liczba_wystapien_recursive(n / 10, c);
 }
 
 
@@ -561,9 +646,18 @@ Podpowiedz do rozwiazania rekurencyjnego:
 
 int najwieksza_cyfra_iterative(int n){
 
-    
+    int najwieksza_cyfra = n % 10;
 
-    return 0;
+    do {
+        int ostatnia_cyfra = n % 10;
+        if (ostatnia_cyfra > najwieksza_cyfra) {
+            najwieksza_cyfra = ostatnia_cyfra;
+        }
+        n = n / 10;
+    }
+    while (n > 0);
+
+    return najwieksza_cyfra;
 }
 
 
@@ -573,7 +667,7 @@ int najwieksza_cyfra_recursive(int n){
 
     // Warunek bazowy
 
-
+    
     // Pobranie ostatniej cyfry
 
 
