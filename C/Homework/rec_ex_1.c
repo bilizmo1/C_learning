@@ -505,8 +505,8 @@ int liczba_cyfr_parzystych_recursive(int n){
 
     // Warunek bazowy
 
-    if (n < 1) {
-        return 0;
+    if (n < 10) {
+        return (n % 2 == 0) ? 1 : 0;
     }
 
     // Pobranie ostatniej cyfry
@@ -585,8 +585,13 @@ int liczba_wystapien_iterative(int n, int c){
 int liczba_wystapien_recursive(int n, int c) {
     // Warunek bazowy
 
-    if (n < 1) {
+    if (n < 10) {
+        if(n == c){
+            return 1;
+        }
         return 0;
+
+        //return (n == c) ? 1 : 0;
     }
 
     // Pobranie ostatniej cyfry
