@@ -1,25 +1,32 @@
 # =========================================================
 # ZADANIE 1 - POMIARY TEMPERATURY CIAŁA
 # =========================================================
+from itertools import count
 
-temperatury = [36.6, 37.2, 38.1, 36.9, 39.2]
+#temperatury = [36.6, 37.2, 38.1, 36.9, 39.2]
 
 # 1. Dodaj do listy nowy pomiar temperatury: 37.5.
 
+#temperatury.append(37.5)
 
 # 2. Zmień pierwszy pomiar na 36.8.
 
+#temperatury[0] = 36.8
 
 # 3. Wypisz ostatni element listy.
 
+#print(f"Ostatni element to {temperatury[len(temperatury) - 1]}")
 
 # 4. Wypisz wszystkie temperatury za pomocą pętli for.
 
+#for i in temperatury:
+#    print(i)
 
 # 5. Wypisz wszystkie temperatury, korzystając z indeksów
 #    oraz funkcji range() i len().
 
-
+#for i in range(len(temperatury)):
+#    print(temperatury[i])
 
 
 # =========================================================
@@ -30,23 +37,32 @@ badania = ["morfologia", "CRP", "TSH", "glukoza", "kreatynina"]
 
 # 1. Dodaj do listy badanie "ALT".
 
+#badania.append("ALT")
 
 # 2. Dodaj do listy badanie "AST".
 
+#badania.append("AST")
 
 # 3. Usuń z listy badanie "TSH".
 
+#badania.remove("TSH")
 
 # 4. Sprawdź za pomocą operatora in, czy na liście
 #    znajduje się badanie "CRP".
 
+#if "CRP" in badania:
+#    print("Tak")
+#else:
+#    print("Nie")
 
 # 5. Wypisz liczbę wszystkich zleconych badań.
 
+#print(badania)
 
 # 6. Wypisz wszystkie badania za pomocą pętli for.
 
-
+#for i in badania:
+#    print(i)
 
 
 # =========================================================
@@ -67,22 +83,28 @@ identyfikatory = [
 # 1. Zamień listę identyfikatory na zbiór o nazwie
 #    unikatowi_pacjenci.
 
+#unikatowi_pacjenci = set(identyfikatory)
 
 # 2. Wypisz utworzony zbiór.
 
+#print(unikatowi_pacjenci)
 
 # 3. Wypisz liczbę wszystkich elementów pierwotnej listy.
 
+#print(f"Wszystkich elementow listy jest {len(identyfikatory)}")
 
 # 4. Wypisz liczbę unikatowych pacjentów.
 
+#print(f"Liczba unikalnych pacjentow to {len(unikatowi_pacjenci)}")
 
 # 5. Oblicz liczbę powtarzających się wpisów.
 
 
+
 # 6. Dodaj do zbioru pacjenta o identyfikatorze 1006.
 
-
+#unikatowi_pacjenci.add(1006)
+#print(unikatowi_pacjenci)
 
 
 # =========================================================
@@ -97,25 +119,34 @@ alergie = {
 
 # 1. Dodaj do zbioru alergię na "nikiel".
 
+#alergie.add("nikiel")
 
 # 2. Dodaj ponownie alergię na "lateks".
 
+#alergie.add("lateks")
 
 # 3. Wypisz zbiór i sprawdź, czy lateks występuje
 #    w nim więcej niż jeden raz.
 
+#print(alergie) #Nie występuje
 
 # 4. Sprawdź, czy pacjent ma alergię na "penicylina".
 #    Jeżeli tak, wypisz "Alergia występuje".
 #    W przeciwnym razie wypisz "Brak alergii w rejestrze".
 
+#if "penicylina" in alergie:
+#    print("Alergia wystepuje")
+#else:
+#    print("Brak alergi w rejestrze")
 
 # 5. Usuń ze zbioru "orzechy".
 
+#alergie.remove("orzechy")
 
 # 6. Wypisz wszystkie pozostałe alergie za pomocą pętli.
 
-
+#for i in alergie:
+#    print(i)
 
 
 # =========================================================
@@ -131,28 +162,36 @@ parametry = {
 
 # 1. Dodaj klucz "cisnienie_skurczowe" o wartości 125.
 
+#parametry["cisnienie_skurczowe"] = 125
 
 # 2. Dodaj klucz "cisnienie_rozkurczowe" o wartości 80.
 
+#parametry["cisnienie_rozkurczowe"] = 80
 
 # 3. Zaktualizuj wartość "HR" na 105.
 
+#parametry["HR"] = 105
 
 # 4. Zaktualizuj temperaturę na 38.5.
 
+#parametry["temperatura"] = 38.5
 
 # 5. Wypisz wyłącznie wartość saturacji.
 
+#print(f"Wartosc saturacji to {parametry['SpO2']}")
 
 # 6. Wypisz wszystkie klucze za pomocą keys().
 
+#print(parametry.keys())
 
 # 7. Wypisz wszystkie wartości za pomocą values().
 
+#print(parametry.values())
 
 # 8. Wypisz wszystkie pary klucz-wartość za pomocą items().
 
-
+#for key, values in parametry.items():
+#    print(f"{key}: {values}")
 
 
 # =========================================================
@@ -167,26 +206,33 @@ tarczyca = {
 
 # 1. Dodaj parametr "anty_TPO" o wartości 150.
 
+#tarczyca["anty_TPO"] = 150
 
 # 2. Dodaj parametr "anty_TG" o wartości 85.
 
+#tarczyca["anty_TG"] = 85
 
 # 3. Zaktualizuj wartość TSH na 5.6.
 
+#tarczyca["TSG"] = 5.6
 
 # 4. Usuń parametr "FT3" za pomocą del.
 
+#del tarczyca["FT3"]
 
 # 5. Usuń parametr "anty_TG" za pomocą pop(),
 #    a usuniętą wartość zapisz w zmiennej.
 
+#usunieta_wartosc = tarczyca.pop("anty_TG")
 
 # 6. Wypisz usuniętą wartość.
 
+#print(f"Usunieta wartosc to {usunieta_wartosc}")
 
 # 7. Wypisz wszystkie pozostałe parametry i ich wartości.
 
-
+#for key, value in tarczyca.items():
+#    print(f"{key}: {value}")
 
 
 # =========================================================
@@ -204,21 +250,27 @@ wyniki_surowe = [
 # 1. Zamień listę wyniki_surowe na słownik
 #    o nazwie lipidogram, korzystając z dict().
 
+#lipidogram = dict(wyniki_surowe)
 
 # 2. Wypisz typ danych przed konwersją.
 
+#print(f"Typ danych przez konwersja to {type(wyniki_surowe)}")
 
 # 3. Wypisz typ danych po konwersji.
 
+#print(f"Typ danych po konwersju to {type(lipidogram)}")
 
 # 4. Zaktualizuj wartość LDL na 120.
 
+#lipidogram["LDL"] = 120
 
 # 5. Dodaj parametr "non_HDL" o wartości 155.
 
+#lipidogram["non_HDL"] = 155
 
 # 6. Usuń parametr "glukoza".
 
+#lipidogram.pop("glukoza")
 
 # 7. Wypisz wszystkie parametry w formacie:
 #
@@ -228,7 +280,8 @@ wyniki_surowe = [
 # triglicerydy: 140
 # non_HDL: 155
 
-
+#for key, value in lipidogram.items():
+#    print(f"{key}: {value}")
 
 
 # =========================================================
@@ -246,27 +299,39 @@ leki = {
 
 # 1. Dodaj lek "amlodypina" z liczbą 25 tabletek.
 
+#leki["amlodypina"] = 25
 
 # 2. Zwiększ liczbę tabletek paracetamolu o 10.
 
+#leki["paracetamol"] += 10
 
 # 3. Zmniejsz liczbę tabletek metforminy o 5.
 
+#leki["metformina"] -= 5
 
 # 4. Usuń ramipryl za pomocą pop().
 
+#leki.pop("ramipryl")
 
 # 5. Sprawdź, czy w słowniku znajduje się ibuprofen.
 
+#if "ibuprofen" in leki:
+#    print("Tak")
+#else:
+#    print("Nie")
 
 # 6. Wypisz nazwy wszystkich dostępnych leków.
 
+#for key in leki:
+#    print(key)
 
 # 7. Oblicz całkowitą liczbę tabletek w magazynie,
 #    wykorzystując pętlę for oraz values().
 
-
-
+#suma = 0
+#for liczba_tabletek in leki.values():
+#    suma += liczba_tabletek
+#print(f"Suma wynosi = {suma}")
 
 # =========================================================
 # ZADANIE 9 - DANE ANTROPOMETRYCZNE PACJENTA
@@ -281,9 +346,11 @@ pacjent = {
 
 # 1. Dodaj klucz "grupa_krwi" o wartości "0+".
 
+#pacjent["grupa_krwi"] = "0+"
 
 # 2. Zaktualizuj wagę pacjenta na 82 kg.
 
+#pacjent["waga"] = 82
 
 # 3. Oblicz BMI pacjenta.
 #
@@ -292,16 +359,21 @@ pacjent = {
 #
 # Pamiętaj o zamianie centymetrów na metry.
 
+#BMI = pacjent["waga"] / (pacjent["wzrost"] / 100) ** 2
 
 # 4. Dodaj obliczoną wartość BMI do słownika
 #    pod kluczem "BMI".
 
+#pacjent["BMI"] = BMI
 
 # 5. Zaokrąglij BMI do dwóch miejsc po przecinku.
 
+#pacjent["BMI"] = round(BMI, 2)
 
 # 6. Wypisz wszystkie dane pacjenta za pomocą items().
 
+#for key, value in pacjent.items():
+#    print(f"{key}: {value}")
 
 
 
@@ -639,5 +711,3 @@ rejestr_pacjentow = {
 
 
 # 15. Znajdź pacjenta z najwyższą temperaturą.
-
-
