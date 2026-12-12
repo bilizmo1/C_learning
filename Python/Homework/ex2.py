@@ -333,6 +333,7 @@ leki = {
 #    suma += liczba_tabletek
 #print(f"Suma wynosi = {suma}")
 
+
 # =========================================================
 # ZADANIE 9 - DANE ANTROPOMETRYCZNE PACJENTA
 # =========================================================
@@ -376,7 +377,6 @@ pacjent = {
 #    print(f"{key}: {value}")
 
 
-
 # =========================================================
 # ZADANIE 10 - ANALIZA POMIARÓW GLIKEMII
 # =========================================================
@@ -394,26 +394,47 @@ glikemia = [85, 92, 110, 125, 68, 98, 135, 72, 65, 105]
 
 # 1. Dodaj do listy pomiar 115.
 
+#glikemia.append(115)
 
 # 2. Utwórz trzy puste listy:
 #    - niska_glikemia
 #    - prawidlowa_glikemia
 #    - podwyzszona_glikemia
 
+#niska_glikemia = []
+#prawidlowa_glikemia = []
+#podwyzszona_glikemia = []
 
 # 3. Za pomocą pętli for oraz instrukcji if/elif/else
 #    przyporządkuj pomiary do odpowiednich list.
 
+#for i in glikemia:
+#    if i < 70:
+#        niska_glikemia.append(i)
+#    elif 70 <= i < 99:
+#        prawidlowa_glikemia.append(i)
+#    else:
+#        podwyzszona_glikemia.append(i)
 
 # 4. Wypisz wszystkie trzy listy.
 
+#print(f"Niska glikrmia: {niska_glikemia}")
+#print(f"Prawidlowa glikemia: {prawidlowa_glikemia}")
+#print(f"Podwyzszona glikemia: {podwyzszona_glikemia}")
 
 # 5. Wypisz liczbę pomiarów w każdej kategorii.
 
+#print(f"Ilosc pomiarow w niskiej glikemii: {len(niska_glikemia)}")
+#print(f"Ilosc pomiarow w prawidlowej glikemii: {len(prawidlowa_glikemia)}")
+#print(f"Ilosc pomiarow w podwyzszonej glikemii: {len(podwyzszona_glikemia)}")
 
 # 6. Oblicz średnią wszystkich pomiarów za pomocą pętli.
 
-
+#suma = 0
+#for i in glikemia:
+#    suma += i
+#srednia = suma / len(glikemia)
+#print(f"Srednia wynosi: {round(srednia, 2)}")
 
 
 # =========================================================
@@ -435,28 +456,39 @@ temperatury_pacjentow = {
 
 # 1. Dodaj pacjenta "P008" z temperaturą 38.7.
 
+#temperatury_pacjentow["P008"] = 38.7
 
 # 2. Zaktualizuj temperaturę pacjenta "P003" na 38.1.
 
+#temperatury_pacjentow["P003"] = 38.1
 
 # 3. Utwórz pustą listę pacjenci_z_goraczka.
 
+#pacjenci_z_goraczka = []
 
 # 4. Za pomocą items() oraz instrukcji if znajdź
 #    wszystkich pacjentów z gorączką.
 
+#for key, value in temperatury_pacjentow.items():
+#    if value >= 38:
+#        print(f"{key}: {value}")
 
 # 5. Dodaj identyfikatory tych pacjentów do listy
 #    pacjenci_z_goraczka.
 
+#for key, value in temperatury_pacjentow.items():
+#    if value >= 38:
+#        pacjenci_z_goraczka.append(key)
 
 # 6. Wypisz listę pacjentów z gorączką.
 
+#print(f"Pacjenci z goraczka to: {pacjenci_z_goraczka}")
 
 # 7. Oblicz, jaki procent wszystkich pacjentów
 #    ma gorączkę.
 
-
+#procent_z_goraczka = (len(pacjenci_z_goraczka) / len(temperatury_pacjentow)) * 100
+#print(f"Osob z goraczka jest: {procent_z_goraczka}%")
 
 
 # =========================================================
@@ -478,31 +510,46 @@ bank_krwi = {
 
 # 1. Zwiększ liczbę jednostek krwi "0+" o 5.
 
+#bank_krwi["0+"] += 5
 
 # 2. Zmniejsz liczbę jednostek krwi "A+" o 3.
 
+#bank_krwi["A+"] -= 3
 
 # 3. Oblicz całkowitą liczbę jednostek krwi.
 
+#print(f"Calkowita liczba jednostek krwi to: {sum(bank_krwi.values())}")
 
 # 4. Utwórz pusty zbiór o nazwie niski_stan.
 
+#niski_stan = set()
 
 # 5. Za pomocą items() oraz instrukcji if znajdź
 #    wszystkie grupy krwi, których stan jest mniejszy
 #    niż 5 jednostek.
 
+#for key, value in bank_krwi.items():
+#    if value < 5:
+#        print(f"{key}: {value}")
 
 # 6. Dodaj te grupy krwi do zbioru niski_stan.
 
+#for key, value in bank_krwi.items():
+#    if value < 5:
+#        niski_stan.add(key)
 
 # 7. Wypisz wszystkie grupy krwi wymagające uzupełnienia.
 
+#print(f"Wszystkie grupy wymagajace uzupelnienia to: {niski_stan}")
 
 # 8. Znajdź grupę krwi o największej liczbie jednostek.
 #    Wykorzystaj pętlę for oraz instrukcję if.
 
-
+#max = bank_krwi["A+"]
+#for key, value in bank_krwi.items():
+#    if value > max:
+#        max = value
+#print(f"Najwieksza ilosc jednostek to: {max}")
 
 
 # =========================================================
@@ -530,33 +577,49 @@ badania_wykonane = [
 
 # 1. Zamień obie listy na zbiory.
 
+#badania_zlecone = set(badania_zlecone)
+#badania_wykonane = set(badania_wykonane)
 
 # 2. Wypisz liczbę unikatowych wykonanych badań.
 
+#print(f"Unikalne wykonane badania to: {badania_wykonane}")
 
 # 3. Utwórz pustą listę brakujace_badania.
 
+#brakujace_badania = []
 
 # 4. Za pomocą pętli for oraz operatora not in sprawdź,
 #    które zlecone badania nie zostały jeszcze wykonane.
 
+#for i in badania_zlecone:
+#    if i not in badania_wykonane:
+#        print(i)
 
 # 5. Dodaj brakujące badania do listy brakujace_badania.
 
+#for i in badania_zlecone:
+#    if i not in badania_wykonane:
+#        brakujace_badania.append(i)
 
 # 6. Wypisz wszystkie brakujące badania.
 
+#print(f"Brakujace badania to: {brakujace_badania}")
 
 # 7. Oblicz procent wykonanych zleconych badań.
 
+#wykonane_ze_zleconych = badania_wykonane & badania_zlecone
+#procent_wykonanych_ze_zleconych = (len(wykonane_ze_zleconych) / len(badania_zlecone)) * 100
+#print(f"Wykonanych badan ze zleconych jest {round(procent_wykonanych_ze_zleconych, 2)}%")
 
 # 8. Dodaj badanie "TSH" do zbioru wykonanych badań.
 
+#badania_wykonane.add("TSH")
 
 # 9. Ponownie oblicz procent wykonanych badań.
 
-
-
+#wykonane_ze_zleconych = badania_wykonane & badania_zlecone
+#procent_wykonanych_ze_zleconych = (len(wykonane_ze_zleconych) / len(badania_zlecone)) * 100
+#print(f"Wykonanych badan ze zleconych jest {round(procent_wykonanych_ze_zleconych, 2)}%")
 
 # =========================================================
 # ZADANIE 14 - CZĘSTOŚĆ WYSTĘPOWANIA ROZPOZNAŃ
@@ -580,12 +643,14 @@ rozpoznania = [
 # 1. Utwórz zbiór zawierający wszystkie unikatowe
 #    rozpoznania.
 
+#unikalne_rozpoznania = set(rozpoznania)
 
 # 2. Wypisz liczbę różnych rozpoznań.
 
 
 # 3. Utwórz pusty słownik o nazwie statystyka.
 
+#statystyka = {}
 
 # 4. Za pomocą pętli for przejdź przez listę rozpoznania.
 #
@@ -660,25 +725,31 @@ rejestr_pacjentow = {
 
 # 1. Wypisz imię pacjenta "P002".
 
+#print(f"Imie pacjenta 'P002': {rejestr_pacjentow["P002"]["imie"]}")
 
 # 2. Wypisz wiek pacjenta "P004".
 
+#print(f"Wiek pacjenta 'P004': {rejestr_pacjentow["P004"]["wiek"]}")
 
 # 3. Zaktualizuj temperaturę pacjenta "P003" na 38.2.
 
+#rejestr_pacjentow["P003"]["temperatura"] = 38.2
 
 # 4. Dodaj pacjenta "P006" z następującymi danymi:
 #    imie: Piotr
 #    wiek: 35
 #    temperatura: 37.8
 
+#rejestr_pacjentow["P006"] = {"imie": "Piotr", "wiek": 35, "temperatura": 37.8}
 
 # 5. Dodaj pacjentowi "P001" nowy parametr
 #    "grupa_krwi" o wartości "A+".
 
+#rejestr_pacjentow["P001"]["grupa_krwi"] = "A+"
 
 # 6. Usuń pacjenta "P005" z rejestru.
 
+#del rejestr_pacjentow["P005"]
 
 # 7. Za pomocą items() wypisz identyfikator, imię,
 #    wiek i temperaturę każdego pacjenta.
@@ -686,28 +757,61 @@ rejestr_pacjentow = {
 # Oczekiwany format:
 # P001: Anna, 45 lat, 36.6 C
 
+#for key, value in rejestr_pacjentow.items():
+#    print(f"{key}: {value}")
 
 # 8. Utwórz pustą listę pacjenci_z_goraczka.
 
+#pacjenci_z_goraczka = []
 
 # 9. Dodaj do tej listy imiona wszystkich pacjentów,
 #    których temperatura wynosi co najmniej 38.0.
 
+#for key, value in rejestr_pacjentow.items():
+#    if value["temperatura"] >= 38:
+#        pacjenci_z_goraczka.append(value)
 
 # 10. Utwórz pustą listę seniorzy.
 
+#seniorzy = []
 
 # 11. Dodaj do tej listy imiona wszystkich pacjentów
 #     w wieku co najmniej 65 lat.
 
+#for key, value in rejestr_pacjentow.items():
+#    if value["wiek"] >= 65:
+#        seniorzy.append(value)
 
 # 12. Oblicz średni wiek wszystkich pacjentów.
 
+#suma = 0
+#for key, value in rejestr_pacjentow.items():
+#    suma += value["wiek"]
+#sredni_wiek = suma / len(rejestr_pacjentow)
+#print(f"Sredni wiek to {sredni_wiek}")
 
 # 13. Oblicz średnią temperaturę wszystkich pacjentów.
 
+#suma = 0
+#for key, value in rejestr_pacjentow.items():
+#    suma += value["temperatura"]
+#srednia_temperatura = suma / len(rejestr_pacjentow)
+#print(f"Srednia temperatura to {srednia_temperatura}")
 
 # 14. Znajdź najstarszego pacjenta.
 
+#najstarszy_wiek = 0
+#for key, value in rejestr_pacjentow.items():
+#    if value["wiek"] > najstarszy_wiek:
+#        najstarszy_wiek = value["wiek"]
+#        najstarszy_pacjent = value
+#print(f"Najstarszy pacjent to: {najstarszy_pacjent}")
 
 # 15. Znajdź pacjenta z najwyższą temperaturą.
+
+#najwieksza_temperatura = 0
+#for key, value in rejestr_pacjentow.items():
+#    if value["temperatura"] > najwieksza_temperatura:
+#        najwieksza_temperatura = value["temperatura"]
+#        pacjent_z_najwieksza_temperatura = value
+#print(f"Pacjent z najwieksza temperatura to: {pacjent_z_najwieksza_temperatura}")
