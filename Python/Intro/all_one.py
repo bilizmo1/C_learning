@@ -1,0 +1,781 @@
+
+
+# =========================================================
+# ZADANIE 1 - ZAMIANA POWTÓRZEŃ PIERWSZEGO ZNAKU
+# =========================================================
+
+#napis = "KOKS"
+
+# 1. Wypisz pierwszy znak napisu.
+
+#print(napis[0])
+
+# 2. Wypisz ostatni znak napisu na dwa sposoby.
+
+#print(napis[len(napis) - 1], napis[-1])
+
+# 3. Wypisz długość napisu.
+
+#print(len(napis))
+
+# 4. Wypisz cały napis z wyjątkiem pierwszego znaku.
+
+#print(napis[1:])
+
+# 5. Wypisz cały napis z wyjątkiem ostatniego znaku.
+
+#print(napis[:-1])
+
+# 6. Wypisz napis w odwrotnej kolejności. # [start:stop:krok]
+
+#print(napis[::-1])
+
+# 7. Wypisz wszystkie znaki za pomocą pętli for.
+
+#for znak in napis:
+#    print(znak)
+
+# 8. Wypisz indeks oraz odpowiadający mu znak,
+#    korzystając z range() i len().
+
+#for znak in range(0, len(napis), 1): # (x) - domsylnie od zera do x co 1 -> (a,b,krok)
+#    print(f"Indeks: {znak}, znak: {napis[znak]}")
+
+# 9. Policz, ile razy występuje litera "K",
+#    korzystając z metody count().
+
+#print(napis.count("K"))
+
+# 10. Zamień wszystkie wystąpienia litery "K"
+#     na znak "$", korzystając z replace().
+
+#print(napis.replace("K", "$"))
+
+
+# 11. Zapisz pierwszy znak napisu w zmiennej pierwszy,
+#     a pozostałą część w zmiennej reszta.
+
+#pierwszy = napis[0]
+#reszta = napis[1:]
+
+# 12. Zamień wszystkie wystąpienia pierwszego znaku
+#     w zmiennej reszta na znak "$".
+
+#reszta_zmieniona = reszta.replace(pierwszy, "$")
+
+# 13. Połącz pierwszy znak ze zmodyfikowaną resztą.
+#
+# Oczekiwany wynik:
+# KOKS -> KO$S
+
+#print(pierwszy + reszta_zmieniona)
+
+# 14. ZADANIE Z KOLOKWIUM
+#
+# Napisz funkcję zamien_znaki(napis), która zamienia
+# wszystkie wystąpienia pierwszego znaku napisu
+# na znak "$", z wyjątkiem pierwszego wystąpienia.
+#
+# Uwzględnij możliwość otrzymania pustego napisu.
+
+#KOKS
+#pierwszy = K
+#KO$S
+
+#"" -> ""
+
+#def zamien_znaki(napis):
+#    if napis == "":
+#        return napis
+#    pierwszy_znak = napis[0]
+#    reszta = napis[1:].replace(pierwszy_znak, "$")
+#    return pierwszy_znak + reszta
+
+#napis = input("Podaj napis: ")
+#wynik = zamien_znaki(napis)
+#print(wynik)
+
+# 15. Przetestuj funkcję dla poniższych danych.
+#
+# "KOKS"     -> "KO$S"
+# "ABACADA"  -> "AB$C$D$"
+# "AAAA"     -> "A$$$"
+# "PYTHON"   -> "PYTHON"
+# ""         -> ""
+
+
+
+# 16. DODATKOWE
+#
+# Rozwiąż zadanie bez używametody replace().
+# Wykorzystaj pętlę for oraz instrukcję if/else.
+
+
+
+
+
+# =========================================================
+# ZADANIE 2 - ANAGRAMY I CZĘSTOTLIWOŚĆ LITER
+# =========================================================
+
+slowo_a = "czarny"
+slowo_b = "narcyz"
+
+# Anagram to napis utworzony przez zmianę kolejności
+# liter innego napisu.
+#
+# Każda litera musi występować tyle samo razy.
+#
+# Przykłady:
+# kot - tok
+# roma - amor
+# czarny - narcyz
+
+
+# 1. Wypisz długość obu napisów.
+
+#print(f"Dlugosc pierwszego napisu to: {len(slowo_a)}, a drugiego to: {len(slowo_b)}")
+
+# 2. Sprawdź, czy oba napisy mają taką samą długość.
+#    Wykorzystaj instrukcję if/else.
+
+#if len(slowo_a) == len(slowo_b):
+#    print("True")
+#else:
+#    print("False")
+
+# 3. Zamień oba napisy na listy znaków.
+#    Nazwij je lista_a oraz lista_b.
+
+#lista_a = list(slowo_a)
+#lista_b = list(slowo_b)
+
+# 4. Posortuj obie listy za pomocą sort().
+
+#lista_a.sort()
+#lista_b.sort()
+
+#znak = "a"
+#print(ord(znak))
+#print(ord("J"))
+#words = ["banan", "Jabłko", "ananas", "2", "10", "żuk"]
+#print(sorted(words))
+
+# 5. Sprawdź, czy posortowane listy są identyczne.
+#
+# Jeżeli tak, wypisz "Anagram".
+# W przeciwnym razie wypisz "Brak anagramu".
+
+#if lista_a == lista_b:
+#    print("Anagram")
+#else:
+#    print("Brak anagramu")
+
+# 6. Posortuj oba napisy bezpośrednio
+#    za pomocą funkcji sorted().
+
+#print(sorted(slowo_a))
+#print(sorted(slowo_b))
+
+# 7. ZADANIE Z KOLOKWIUM
+#
+# Napisz funkcję anagram(a, b), która sprawdza,
+# czy dwa napisy są anagramami.
+#
+# Funkcja powinna zwracać True lub False.
+
+def anagram(a, b):
+    a = sorted(a)
+    b = sorted(b)
+    if a == b:
+        return True
+    else:
+        return False
+
+# 8. Przetestuj funkcję dla poniższych danych.
+#
+# "kot", "tok"           -> True
+# "czarny", "narcyz"     -> True
+# "python", "java"       -> False
+# "aab", "abb"           -> False
+
+#a = input("Podaj a: ")
+#b = input("Podaj b: ")
+
+#wynik = anagram(a, b)
+#print(wynik)
+
+# 9. Zmodyfikuj funkcję tak, aby ignorowała
+#    wielkość liter oraz spacje.
+#
+# Przykłady:
+# "Kot", "TOK"           -> True
+# "A mor", "ROMA"        -> True
+
+# replace 
+# lower()
+def zmod(a,b):
+    a_zmod = a.replace(" ", "").lower()
+    b_zmod = b.replace(" ", "").lower()
+    a_zmod = sorted(a_zmod)
+    b_zmod = sorted(b_zmod)
+    if a_zmod == b_zmod:
+        return True
+    else:
+        return False
+    
+#wynik = zmod(a, b)
+#print(wynik)
+
+# 10. Zamień poniższe napisy na zbiory.
+
+a = "aab" # {a,b}
+b = "abb" # {a,b}
+
+zbior_a = set(a)
+zbior_b = set(b)
+
+# 11. Porównaj oba zbiory.
+#     Wyjaśnij, dlaczego samo wykorzystanie set()
+#     nie wystarczy do sprawdzenia anagramu.
+
+if zbior_a == zbior_b:
+    print("True")
+else:
+    print("False")
+
+# 12. Utwórz pusty słownik czestotliwosc.
+
+tekst = "BANANA"
+
+czestotliwosc = {}
+
+
+# 13. Za pomocą pętli for policz liczbę wystąpień
+#     każdej litery w napisie.
+#
+# Jeżeli litera znajduje się już w słowniku,
+# zwiększ jej wartość o 1.
+#
+# W przeciwnym razie dodaj nowy klucz o wartości 1.
+
+for litera in tekst:
+    if litera in czestotliwosc:
+         czestotliwosc[litera] += 1
+    else:
+        czestotliwosc[litera] = 1
+
+
+
+# 14. Wypisz cały słownik.
+#
+# Oczekiwany wynik:
+# {"B": 1, "A": 3, "N": 2}
+
+
+
+# 15. Wypisz każdą literę wraz z liczbą wystąpień,
+#     korzystając z items().
+#
+# Oczekiwany format:
+# B: 1
+# A: 3
+# N: 2
+
+
+
+# 16. DODATKOWE
+#
+# Napisz funkcję anagram_slownik(a, b),
+# która sprawdza anagramy bez używania
+# sorted() oraz sort().
+#
+# Wykorzystaj dwa słowniki przechowujące
+# częstotliwość występowania liter.
+
+
+
+
+
+# =========================================================
+# ZADANIE 3 - WYSZUKIWANIE FRAGMENTÓW TEKSTU
+# =========================================================
+
+zdanie = "miał zły dzień ale wynik był nie taki słaby jak sądził"
+
+# 1. Wypisz liczbę wszystkich znaków w zdaniu.
+
+
+
+# 2. Sprawdź za pomocą operatora in,
+#    czy w zdaniu znajduje się fragment "nie".
+
+
+
+# 3. Sprawdź, czy w zdaniu znajduje się
+#    fragment "zły" lub "złym".
+
+
+
+# 4. Znajdź indeks pierwszego wystąpienia fragmentu
+#    "nie" za pomocą find().
+#
+# Zapisz wynik w zmiennej poczatek.
+
+
+
+# 5. Znajdź indeks pierwszego wystąpienia fragmentu
+#    "słaby" za pomocą find().
+#
+# Zapisz wynik w zmiennej koniec.
+
+
+
+# 6. Sprawdź, jaką wartość zwraca find(),
+#    jeżeli szukany fragment nie występuje.
+#
+# Wyszukaj fragment "komputer".
+
+
+
+# 7. Za pomocą slicingu wypisz fragment
+#    od "nie" do "słaby" włącznie.
+#
+# Oczekiwany wynik:
+# "nie taki słaby"
+
+
+
+# 8. Zamień znaleziony fragment na słowo "dobry".
+#
+# Oczekiwany wynik:
+# "miał zły dzień ale wynik był dobry jak sądził"
+
+
+
+# 9. Podziel zdanie na listę słów za pomocą split().
+#    Zapisz wynik w zmiennej slowa.
+
+
+
+# 10. Wypisz każde słowo i odpowiadający mu indeks.
+
+
+
+# 11. Znajdź indeks słowa "nie" w liście.
+#     Zapisz go w zmiennej i.
+
+
+
+# 12. Znajdź indeks słowa "słaby",
+#     które występuje po słowie "nie".
+#
+# Zapisz go w zmiennej j.
+
+
+
+# 13. Wypisz wszystkie słowa przed słowem "nie".
+
+
+
+# 14. Wypisz wszystkie słowa po słowie "słaby".
+
+
+
+# 15. Utwórz nową listę zawierającą:
+#     - słowa przed "nie",
+#     - słowo "dobry",
+#     - słowa po "słaby".
+
+
+
+# 16. Zamień listę na napis za pomocą join().
+#     Poszczególne słowa oddziel pojedynczą spacją.
+
+
+
+# 17. ZADANIE Z KOLOKWIUM
+#
+# Napisz funkcję popraw_zdanie(zdanie),
+# która wyszukuje słowa "nie" oraz "słaby".
+#
+# Jeżeli w zdaniu występuje słowo "zły" lub "złym",
+# zastąp fragment od "nie" do późniejszego "słaby"
+# słowem "dobry".
+#
+# Jeżeli warunki nie są spełnione,
+# zwróć oryginalny napis.
+#
+# Przyjmujemy zdania bez interpunkcji,
+# zapisane małymi literami.
+
+
+
+# 18. Przetestuj funkcję dla poniższych danych.
+#
+# "zły wynik nie był słaby"
+# Oczekiwany wynik: "zły wynik dobry"
+#
+# "film nie był słaby"
+# Oczekiwany wynik: "film nie był słaby"
+#
+# "zły film"
+# Oczekiwany wynik: "zły film"
+#
+# "zły słaby nie"
+# Oczekiwany wynik: "zły słaby nie"
+
+
+
+
+
+# =========================================================
+# ZADANIE 4 - DODAWANIE ELEMENTÓW DO LISTY
+# =========================================================
+
+liczby = [10, 20, 30, 40]
+element = 50
+
+# 1. Wypisz pierwszy i ostatni element listy.
+
+
+
+# 2. Wypisz długość listy.
+
+
+
+# 3. Utwórz kopię listy za pomocą copy().
+#    Nazwij ją kopia.
+
+
+
+# 4. Dodaj do kopii element 50 za pomocą append().
+
+
+
+# 5. Dodaj element do listy bez używania append(),
+#    korzystając z operatora +.
+#
+# Zapisz wynik w zmiennej nowa_lista.
+
+
+
+# 6. Wyjaśnij, dlaczego poniższy zapis jest błędny.
+#
+# liczby = liczby + 50
+
+
+
+# 7. Utwórz ponownie kopię pierwotnej listy.
+#    Dodaj element do kopii za pomocą +=.
+
+
+
+# 8. Utwórz ponownie kopię pierwotnej listy.
+#    Dodaj element na jej koniec za pomocą insert().
+
+
+
+# 9. Utwórz ponownie kopię pierwotnej listy.
+#    Dodaj element za pomocą extend().
+
+
+
+# 10. Utwórz ponownie kopię pierwotnej listy.
+#     Dodaj element na jej koniec za pomocą slicingu.
+
+
+
+# 11. ZADANIE Z KOLOKWIUM
+#
+# Napisz funkcję dodaj_element(lista, element),
+# która dodaje element na koniec przekazanej listy
+# bez używania append().
+#
+# Funkcja powinna zwracać zmodyfikowaną listę.
+
+
+
+# 12. Przetestuj funkcję dla poniższych danych.
+#
+# [1, 2, 3], 4       -> [1, 2, 3, 4]
+# [], 10             -> [10]
+# ["A", "B"], "C"    -> ["A", "B", "C"]
+
+
+
+# 13. DODATKOWE
+#
+# Wstaw liczbę 100 pod indeks 2,
+# bez używania insert().
+
+A = [10, 20, 30, 40]
+
+# Oczekiwany wynik:
+# [10, 20, 100, 30, 40]
+
+
+
+# 14. DODATKOWE
+#
+# Z listy uzyskanej w poprzednim podpunkcie
+# usuń element o indeksie 2 bez używania
+# remove(), pop() oraz del.
+#
+# Oczekiwany wynik:
+# [10, 20, 30, 40]
+
+
+
+
+
+
+
+# =========================================================
+# ZADANIE 5 - PĘTLE ZAGNIEŻDŻONE
+# =========================================================
+
+litery = ["p", "q"]
+n = 4
+
+# 1. Wypisz wszystkie liczby od 1 do n włącznie.
+
+
+
+# 2. Wypisz wszystkie elementy listy litery.
+
+
+
+# 3. Połącz każdą literę z liczbą 1,
+#    korzystając z konwersji str().
+#
+# Oczekiwany wynik:
+# p1
+# q1
+
+
+
+# 4. Wykonaj poprzednie polecenie za pomocą f-string.
+
+
+
+# 5. Utwórz dwie zagnieżdżone pętle.
+#
+# Pętla zewnętrzna ma przechodzić po liczbach.
+# Pętla wewnętrzna ma przechodzić po literach.
+#
+# Oczekiwany wynik:
+# 1 p
+# 1 q
+# 2 p
+# 2 q
+# 3 p
+# 3 q
+# 4 p
+# 4 q
+
+
+
+# 6. Połącz literę oraz liczbę w jeden napis.
+#
+# Oczekiwany wynik:
+# p1
+# q1
+# p2
+# q2
+# p3
+# q3
+# p4
+# q4
+
+
+
+# 7. Utwórz pustą listę wynik.
+
+
+
+# 8. Dodaj wszystkie utworzone napisy do listy.
+#    Wykorzystaj dwie zagnieżdżone pętle.
+
+
+
+# 9. Wypisz listę wynik.
+#
+# Oczekiwany wynik:
+# ["p1", "q1", "p2", "q2", "p3", "q3", "p4", "q4"]
+
+
+
+# 10. ZADANIE Z KOLOKWIUM
+#
+# Napisz funkcję polacz(lista, n), która przyjmuje
+# listę napisów oraz liczbę n i zwraca listę
+# wszystkich kombinacji napisów z liczbami
+# od 1 do n.
+#
+# Dla każdego numeru zachowaj kolejność napisów
+# z przekazanej listy.
+
+
+
+# 11. Przetestuj funkcję dla poniższych danych.
+#
+# ["p", "q"], 4
+# Wynik: ["p1", "q1", "p2", "q2", "p3", "q3", "p4", "q4"]
+#
+# ["A", "B", "C"], 3
+# Wynik: ["A1", "B1", "C1", "A2", "B2", "C2",
+#         "A3", "B3", "C3"]
+#
+# ["TEST"], 5
+# Wynik: ["TEST1", "TEST2", "TEST3", "TEST4", "TEST5"]
+#
+# [], 4
+# Wynik: []
+
+
+
+# 12. Zamień kolejność wykonywania pętli.
+#
+# Oczekiwany wynik:
+# ["p1", "p2", "p3", "p4", "q1", "q2", "q3", "q4"]
+
+
+
+# 13. DODATKOWE
+#
+# Rozwiąż zadanie z kolokwium przy użyciu
+# list comprehension.
+#
+# Oczekiwany wynik:
+# ["p1", "q1", "p2", "q2", "p3", "q3", "p4", "q4"]
+
+
+
+
+
+# =========================================================
+# ZADANIE 6 - PRZENOSZENIE ZER NA KONIEC LISTY
+# =========================================================
+
+liczby = [7, 10, 0, 9, 11, 0, 17]
+
+# 1. Wypisz wszystkie elementy listy za pomocą pętli.
+
+
+
+# 2. Wypisz wyłącznie elementy różne od zera.
+
+
+
+# 3. Policz liczbę zer za pomocą count().
+
+
+
+# 4. Policz liczbę zer bez używania count().
+#    Wykorzystaj pętlę for oraz instrukcję if.
+#
+# Wynik zapisz w zmiennej liczba_zer.
+
+
+
+# 5. Utwórz dwie puste listy:
+#    - niezerowe
+#    - zera
+
+
+
+# 6. Za pomocą pętli for i instrukcji if/else
+#    przyporządkuj elementy do odpowiednich list.
+
+
+
+# 7. Wypisz obie listy.
+#
+# Oczekiwany wynik:
+# niezerowe = [7, 10, 9, 11, 17]
+# zera = [0, 0]
+
+
+
+# 8. Połącz obie listy tak, aby wszystkie zera
+#    znajdowały się na końcu.
+#
+# Oczekiwany wynik:
+# [7, 10, 9, 11, 17, 0, 0]
+
+
+
+# 9. Utwórz listę składającą się z pięciu zer
+#    za pomocą operatora mnożenia.
+#
+# Oczekiwany wynik:
+# [0, 0, 0, 0, 0]
+
+
+
+# 10. Wykorzystaj zmienną liczba_zer do utworzenia
+#     odpowiedniej liczby zer na końcu listy.
+#
+# Nie wykorzystuj wcześniej utworzonej listy zera.
+
+
+
+# 11. ZADANIE Z KOLOKWIUM
+#
+# Napisz funkcję przenies_zera(lista),
+# która przenosi wszystkie zera na koniec listy,
+# zachowując kolejność pozostałych elementów.
+#
+# Funkcja powinna zwracać listę wynikową.
+#
+# Nie używaj sort() ani sorted().
+
+
+
+# 12. Przetestuj funkcję dla poniższych danych.
+#
+# [7, 10, 0, 9, 11, 0, 17]
+# Wynik: [7, 10, 9, 11, 17, 0, 0]
+#
+# [0, 0, 0]
+# Wynik: [0, 0, 0]
+#
+# [1, 2, 3]
+# Wynik: [1, 2, 3]
+#
+# [0, -2, 0, 5]
+# Wynik: [-2, 5, 0, 0]
+#
+# []
+# Wynik: []
+
+
+
+# 13. DODATKOWE
+#
+# Przenieś wszystkie liczby ujemne na koniec listy.
+# Zachowaj kolejność elementów wewnątrz obu grup.
+
+A = [3, -1, 5, -7, 2, 0, -4]
+
+# Oczekiwany wynik:
+# [3, 5, 2, 0, -1, -7, -4]
+
+
+
+# 14. DODATKOWE - TRUDNIEJSZE
+#
+# Napisz funkcję przenies_zera_inplace(lista),
+# która przeniesie wszystkie zera na koniec listy
+# bez tworzenia dodatkowej listy wynikowej.
+#
+# Zmodyfikuj przekazaną listę bezpośrednio.
+# Zachowaj kolejność elementów niezerowych.
+#
+# Nie używaj sort(), sorted() ani count().
+
+A = [0, 5, 0, 3, 8, 0, 2, 0, 1]
+
+# Oczekiwany wynik:
+# [5, 3, 8, 2, 1, 0, 0, 0, 0]

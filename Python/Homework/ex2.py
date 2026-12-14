@@ -549,7 +549,9 @@ bank_krwi = {
 #for key, value in bank_krwi.items():
 #    if value > max:
 #        max = value
-#print(f"Najwieksza ilosc jednostek to: {max}")
+
+#        nazwa_max_grupy_krwi = key
+#print(f"Najwieksza ilosc jednostek to: {nazwa_max_grupy_krwi}")
 
 
 # =========================================================
@@ -643,14 +645,15 @@ rozpoznania = [
 # 1. Utwórz zbiór zawierający wszystkie unikatowe
 #    rozpoznania.
 
-#unikalne_rozpoznania = set(rozpoznania)
+unikalne_rozpoznania = set(rozpoznania)
 
 # 2. Wypisz liczbę różnych rozpoznań.
 
+print(f"Ilosc roznych rozpoznan wynosi: {len(unikalne_rozpoznania)}")
 
 # 3. Utwórz pusty słownik o nazwie statystyka.
 
-#statystyka = {}
+statystyka = {}
 
 # 4. Za pomocą pętli for przejdź przez listę rozpoznania.
 #
@@ -660,30 +663,46 @@ rozpoznania = [
 #    Jeżeli rozpoznanie już znajduje się w słowniku,
 #    zwiększ jego wartość o 1.
 
+for i in rozpoznania:
+    if i not in statystyka:
+        statystyka[i] = 1
+    else:
+        statystyka[i] += 1
 
 # 5. Wypisz cały słownik statystyka.
-
+print(statystyka)
 
 # 6. Wypisz wszystkie rozpoznania wraz z ich liczebnością
 #    za pomocą items().
 
+for key, value in statystyka.items():
+    print(f"{key}: {value}")
 
 # 7. Znajdź najczęściej występujące rozpoznanie,
 #    wykorzystując pętlę for oraz instrukcję if.
 
+maksimum = 0
+rozpoznanie_najcz = None # zmienna pusta
+
+for rozpozanie, ilosc in statystyka.items(): # nadcisnienie : 2 -> astma : 5 
+    if ilosc > maksimum:
+        maksimum = ilosc
+        rozpoznanie_najcz = rozpozanie
+print(f"Najczesciej wystepujace rozpoznanie to {rozpoznanie_najcz}")
 
 # 8. Oblicz procentowy udział każdego rozpoznania
 #    wśród wszystkich wpisów.
 #
 # Oczekiwany format:
 #
-# nadcisnienie: 33.33%
-# cukrzyca: 25.0%
-# astma: 25.0%
-# POChP: 16.67%
+# nadcisnienie: 33.33%.     5.  -> 5/13 * 100 
+# cukrzyca: 25.0%.          3
+# astma: 25.0%              3
+# POChP: 16.67%             2
 
-
-
+for rozpoznanie, ilosc in statystyka.items():
+    procent = (ilosc / len(rozpoznania)) * 100
+    print(f"{rozpozanie}: {round(procent, 2)}")
 
 # =========================================================
 # ZADANIE 15 - SYSTEM REJESTRACJI PACJENTÓW
