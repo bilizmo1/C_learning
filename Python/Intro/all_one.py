@@ -1,74 +1,72 @@
 
-
 # =========================================================
 # ZADANIE 1 - ZAMIANA POWTÓRZEŃ PIERWSZEGO ZNAKU
 # =========================================================
 
-#napis = "KOKS"
+napis = "KOKS"
 
 # 1. Wypisz pierwszy znak napisu.
 
-#print(napis[0])
+print(napis[0])
 
 # 2. Wypisz ostatni znak napisu na dwa sposoby.
 
-#print(napis[len(napis) - 1], napis[-1])
+print(napis[len(napis) - 1], napis[-1])
 
 # 3. Wypisz długość napisu.
 
-#print(len(napis))
+print(len(napis))
 
 # 4. Wypisz cały napis z wyjątkiem pierwszego znaku.
 
-#print(napis[1:])
+print(napis[1:])
 
 # 5. Wypisz cały napis z wyjątkiem ostatniego znaku.
 
-#print(napis[:-1])
+print(napis[:-1])
 
 # 6. Wypisz napis w odwrotnej kolejności. # [start:stop:krok]
 
-#print(napis[::-1])
+print(napis[::-1])
 
 # 7. Wypisz wszystkie znaki za pomocą pętli for.
 
-#for znak in napis:
-#    print(znak)
+for znak in napis:
+    print(znak)
 
 # 8. Wypisz indeks oraz odpowiadający mu znak,
 #    korzystając z range() i len().
 
-#for znak in range(0, len(napis), 1): # (x) - domsylnie od zera do x co 1 -> (a,b,krok)
-#    print(f"Indeks: {znak}, znak: {napis[znak]}")
+for znak in range(0, len(napis), 1): # (x) - domsylnie od zera do x co 1 -> (a,b,krok)
+    print(f"Indeks: {znak}, znak: {napis[znak]}")
 
 # 9. Policz, ile razy występuje litera "K",
 #    korzystając z metody count().
 
-#print(napis.count("K"))
+print(napis.count("K"))
 
 # 10. Zamień wszystkie wystąpienia litery "K"
 #     na znak "$", korzystając z replace().
 
-#print(napis.replace("K", "$"))
-
+print(napis.replace("K", "$"))
 
 # 11. Zapisz pierwszy znak napisu w zmiennej pierwszy,
 #     a pozostałą część w zmiennej reszta.
 
-#pierwszy = napis[0]
-#reszta = napis[1:]
+pierwszy = napis[0]
+reszta = napis[1:]
 
 # 12. Zamień wszystkie wystąpienia pierwszego znaku
 #     w zmiennej reszta na znak "$".
 
-#reszta_zmieniona = reszta.replace(pierwszy, "$")
+reszta_zmieniona = reszta.replace(pierwszy, "$")
 
 # 13. Połącz pierwszy znak ze zmodyfikowaną resztą.
 #
 # Oczekiwany wynik:
 # KOKS -> KO$S
 
-#print(pierwszy + reszta_zmieniona)
+print(pierwszy + reszta_zmieniona)
 
 # 14. ZADANIE Z KOLOKWIUM
 #
@@ -78,22 +76,18 @@
 #
 # Uwzględnij możliwość otrzymania pustego napisu.
 
-#KOKS
-#pierwszy = K
-#KO$S
+# KOKS
+# pierwszy = K
+# KO$S
 
-#"" -> ""
+# "" -> ""
 
-#def zamien_znaki(napis):
-#    if napis == "":
-#        return napis
-#    pierwszy_znak = napis[0]
-#    reszta = napis[1:].replace(pierwszy_znak, "$")
-#    return pierwszy_znak + reszta
-
-#napis = input("Podaj napis: ")
-#wynik = zamien_znaki(napis)
-#print(wynik)
+def zamien_znaki(napis):
+    if napis == "":
+        return napis
+    pierwszy_znak = napis[0]
+    reszta = napis[1:].replace(pierwszy_znak, "$")
+    return pierwszy_znak + reszta
 
 # 15. Przetestuj funkcję dla poniższych danych.
 #
@@ -103,14 +97,14 @@
 # "PYTHON"   -> "PYTHON"
 # ""         -> ""
 
-
+napis = input("Podaj napis: ")
+wynik = zamien_znaki(napis)
+print(wynik)
 
 # 16. DODATKOWE
 #
 # Rozwiąż zadanie bez używametody replace().
 # Wykorzystaj pętlę for oraz instrukcję if/else.
-
-
 
 
 
@@ -134,48 +128,48 @@ slowo_b = "narcyz"
 
 # 1. Wypisz długość obu napisów.
 
-#print(f"Dlugosc pierwszego napisu to: {len(slowo_a)}, a drugiego to: {len(slowo_b)}")
+print(f"Dlugosc pierwszego napisu to: {len(slowo_a)}, a drugiego to: {len(slowo_b)}")
 
 # 2. Sprawdź, czy oba napisy mają taką samą długość.
 #    Wykorzystaj instrukcję if/else.
 
-#if len(slowo_a) == len(slowo_b):
-#    print("True")
-#else:
-#    print("False")
+if len(slowo_a) == len(slowo_b):
+   print("True")
+else:
+   print("False")
 
 # 3. Zamień oba napisy na listy znaków.
 #    Nazwij je lista_a oraz lista_b.
 
-#lista_a = list(slowo_a)
-#lista_b = list(slowo_b)
+lista_a = list(slowo_a)
+lista_b = list(slowo_b)
 
 # 4. Posortuj obie listy za pomocą sort().
 
-#lista_a.sort()
-#lista_b.sort()
+lista_a.sort()
+lista_b.sort()
 
-#znak = "a"
-#print(ord(znak))
-#print(ord("J"))
-#words = ["banan", "Jabłko", "ananas", "2", "10", "żuk"]
-#print(sorted(words))
+# znak = "a"
+# print(ord(znak))
+# print(ord("J"))
+# words = ["banan", "Jabłko", "ananas", "2", "10", "żuk"]
+# print(sorted(words))
 
 # 5. Sprawdź, czy posortowane listy są identyczne.
 #
 # Jeżeli tak, wypisz "Anagram".
 # W przeciwnym razie wypisz "Brak anagramu".
 
-#if lista_a == lista_b:
-#    print("Anagram")
-#else:
-#    print("Brak anagramu")
+if lista_a == lista_b:
+   print("Anagram")
+else:
+   print("Brak anagramu")
 
 # 6. Posortuj oba napisy bezpośrednio
 #    za pomocą funkcji sorted().
 
-#print(sorted(slowo_a))
-#print(sorted(slowo_b))
+print(sorted(slowo_a))
+print(sorted(slowo_b))
 
 # 7. ZADANIE Z KOLOKWIUM
 #
@@ -199,11 +193,10 @@ def anagram(a, b):
 # "python", "java"       -> False
 # "aab", "abb"           -> False
 
-#a = input("Podaj a: ")
-#b = input("Podaj b: ")
-
-#wynik = anagram(a, b)
-#print(wynik)
+a = input("Podaj a: ")
+b = input("Podaj b: ")
+wynik = anagram(a, b)
+print(wynik)
 
 # 9. Zmodyfikuj funkcję tak, aby ignorowała
 #    wielkość liter oraz spacje.
@@ -214,7 +207,8 @@ def anagram(a, b):
 
 # replace 
 # lower()
-def zmod(a,b):
+
+def zmod(a ,b):
     a_zmod = a.replace(" ", "").lower()
     b_zmod = b.replace(" ", "").lower()
     a_zmod = sorted(a_zmod)
@@ -223,14 +217,14 @@ def zmod(a,b):
         return True
     else:
         return False
-    
-#wynik = zmod(a, b)
-#print(wynik)
+
+wynik = zmod(a, b)
+print(wynik)
 
 # 10. Zamień poniższe napisy na zbiory.
 
-a = "aab" # {a,b}
-b = "abb" # {a,b}
+#a = "aab" # {a,b}
+#b = "abb" # {a,b}
 
 zbior_a = set(a)
 zbior_b = set(b)
@@ -240,9 +234,9 @@ zbior_b = set(b)
 #     nie wystarczy do sprawdzenia anagramu.
 
 if zbior_a == zbior_b:
-    print("True")
+   print("True")
 else:
-    print("False")
+   print("False")
 
 # 12. Utwórz pusty słownik czestotliwosc.
 
@@ -261,18 +255,16 @@ czestotliwosc = {}
 
 for litera in tekst:
     if litera in czestotliwosc:
-         czestotliwosc[litera] += 1
+        czestotliwosc[litera] += 1
     else:
         czestotliwosc[litera] = 1
-
-
 
 # 14. Wypisz cały słownik.
 #
 # Oczekiwany wynik:
 # {"B": 1, "A": 3, "N": 2}
 
-
+print(czestotliwosc)
 
 # 15. Wypisz każdą literę wraz z liczbą wystąpień,
 #     korzystając z items().
@@ -282,7 +274,8 @@ for litera in tekst:
 # A: 3
 # N: 2
 
-
+for litera, ilosc in czestotliwosc.items():
+    print(f"{litera}: {ilosc}")
 
 # 16. DODATKOWE
 #
@@ -295,8 +288,6 @@ for litera in tekst:
 
 
 
-
-
 # =========================================================
 # ZADANIE 3 - WYSZUKIWANIE FRAGMENTÓW TEKSTU
 # =========================================================
@@ -305,38 +296,46 @@ zdanie = "miał zły dzień ale wynik był nie taki słaby jak sądził"
 
 # 1. Wypisz liczbę wszystkich znaków w zdaniu.
 
-
+print(f"Wszystkich znakow jest: {len(zdanie)}")
 
 # 2. Sprawdź za pomocą operatora in,
 #    czy w zdaniu znajduje się fragment "nie".
 
-
+if "nie" in zdanie:
+    print("True")
+else:
+    print("False")
 
 # 3. Sprawdź, czy w zdaniu znajduje się
 #    fragment "zły" lub "złym".
 
-
+if "zły" or "złym" in zdanie:
+    print("True")
+else:
+    print("False")
 
 # 4. Znajdź indeks pierwszego wystąpienia fragmentu
 #    "nie" za pomocą find().
 #
 # Zapisz wynik w zmiennej poczatek.
 
-
+poczatek = zdanie.find("nie")
+print(f"Indeks pierwszego wystapienia to: {poczatek}")
 
 # 5. Znajdź indeks pierwszego wystąpienia fragmentu
 #    "słaby" za pomocą find().
 #
 # Zapisz wynik w zmiennej koniec.
 
-
+koniec = zdanie.find("słaby")
+print(f"Indeks pierwszego wystapienia to {koniec}")
 
 # 6. Sprawdź, jaką wartość zwraca find(),
 #    jeżeli szukany fragment nie występuje.
 #
 # Wyszukaj fragment "komputer".
 
-
+print(f"Jesli wartosc nie wystepuje to find() zwraca {zdanie.find('komputer')}")
 
 # 7. Za pomocą slicingu wypisz fragment
 #    od "nie" do "słaby" włącznie.
@@ -344,55 +343,61 @@ zdanie = "miał zły dzień ale wynik był nie taki słaby jak sądził"
 # Oczekiwany wynik:
 # "nie taki słaby"
 
-
+print(zdanie[poczatek:koniec + len("słaby")])
 
 # 8. Zamień znaleziony fragment na słowo "dobry".
 #
 # Oczekiwany wynik:
 # "miał zły dzień ale wynik był dobry jak sądził"
 
-
+print(zdanie.replace("słaby", "dobry"))
 
 # 9. Podziel zdanie na listę słów za pomocą split().
 #    Zapisz wynik w zmiennej slowa.
 
-
+slowa = zdanie.split()
+print(slowa)
 
 # 10. Wypisz każde słowo i odpowiadający mu indeks.
 
-
+for indeks, slowo in enumerate(slowa):
+    print(f"{indeks} = {slowo}")
 
 # 11. Znajdź indeks słowa "nie" w liście.
 #     Zapisz go w zmiennej i.
 
-
+i = slowa.index("nie")
+print(f"Indeks slowa 'nie' to: {i}")
 
 # 12. Znajdź indeks słowa "słaby",
 #     które występuje po słowie "nie".
 #
 # Zapisz go w zmiennej j.
 
-
+j = slowa.index("słaby", i)
+print(f"Indeks slowa 'slaby' to: {j}")
 
 # 13. Wypisz wszystkie słowa przed słowem "nie".
 
-
+print(zdanie[:zdanie.index("nie")])
 
 # 14. Wypisz wszystkie słowa po słowie "słaby".
 
-
+print(zdanie[zdanie.index("słaby") + len("słaby"):])
 
 # 15. Utwórz nową listę zawierającą:
 #     - słowa przed "nie",
 #     - słowo "dobry",
 #     - słowa po "słaby".
 
-
+nowa_lista = zdanie[:zdanie.index("nie")] + "dobry" + zdanie[zdanie.index("słaby") + len("słaby"):]
+print(nowa_lista)
 
 # 16. Zamień listę na napis za pomocą join().
 #     Poszczególne słowa oddziel pojedynczą spacją.
 
-
+napis = "".join(nowa_lista)
+print(f"{napis}, {type(napis)}")
 
 # 17. ZADANIE Z KOLOKWIUM
 #
@@ -409,7 +414,14 @@ zdanie = "miał zły dzień ale wynik był nie taki słaby jak sądził"
 # Przyjmujemy zdania bez interpunkcji,
 # zapisane małymi literami.
 
-
+def popraw_zdanie(zdanie):
+    zdanie = zdanie.lower()
+    indeks_nie = zdanie.find("nie")
+    indeks_slaby = zdanie.find("słaby")
+    if ("nie" and "słaby") and ("zły" or "złym") in zdanie and indeks_nie < indeks_slaby:
+        return zdanie.replace(zdanie[zdanie.find("nie"):zdanie.find("słaby") + len("słaby")], "dobry")
+    else:
+        return zdanie
 
 # 18. Przetestuj funkcję dla poniższych danych.
 #
@@ -425,9 +437,9 @@ zdanie = "miał zły dzień ale wynik był nie taki słaby jak sądził"
 # "zły słaby nie"
 # Oczekiwany wynik: "zły słaby nie"
 
-
-
-
+zdanie = input("Podaj zdanie: ")
+wynik = popraw_zdanie(zdanie)
+print(wynik)
 
 # =========================================================
 # ZADANIE 4 - DODAWANIE ELEMENTÓW DO LISTY
@@ -438,53 +450,64 @@ element = 50
 
 # 1. Wypisz pierwszy i ostatni element listy.
 
-
+print(f"Pierwszy element listy to: {liczby[0]} a ostatni to {liczby[len(liczby) - 1]}")
 
 # 2. Wypisz długość listy.
 
-
+print(f"Dlugosc listy to: {len(liczby)}")
 
 # 3. Utwórz kopię listy za pomocą copy().
 #    Nazwij ją kopia.
 
-
+kopia = liczby.copy()
+print(f"Kopia: {kopia}")
 
 # 4. Dodaj do kopii element 50 za pomocą append().
 
-
+kopia.append(element)
+print(f"Kopia cd: {kopia}")
 
 # 5. Dodaj element do listy bez używania append(),
 #    korzystając z operatora +.
 #
 # Zapisz wynik w zmiennej nowa_lista.
 
-
+nowa_lista = liczby + [element]
+print(f"Nowa lista: {nowa_lista}")
 
 # 6. Wyjaśnij, dlaczego poniższy zapis jest błędny.
 #
 # liczby = liczby + 50
 
-
+print("TypeError: can only concatenate list (not 'int') to list --> ponieważ łączy on tylko listy")
 
 # 7. Utwórz ponownie kopię pierwotnej listy.
 #    Dodaj element do kopii za pomocą +=.
 
-
+nowa_kopia = liczby.copy()
+nowa_kopia += [element]
+print(f"Nowa kopia: {nowa_kopia}")
 
 # 8. Utwórz ponownie kopię pierwotnej listy.
 #    Dodaj element na jej koniec za pomocą insert().
 
-
+druga_nowa_kopia = liczby.copy()
+druga_nowa_kopia.insert(len(druga_nowa_kopia), element)
+print(f"Druga nowa kopia: {druga_nowa_kopia}")
 
 # 9. Utwórz ponownie kopię pierwotnej listy.
 #    Dodaj element za pomocą extend().
 
-
+trzecia_nowa_kopia = liczby.copy()
+trzecia_nowa_kopia.extend([element])
+print(f"Trzecia nowa kopia: {trzecia_nowa_kopia}")
 
 # 10. Utwórz ponownie kopię pierwotnej listy.
 #     Dodaj element na jej koniec za pomocą slicingu.
 
-
+czwarta_nowa_kopia = liczby.copy()
+czwarta_nowa_kopia[len(czwarta_nowa_kopia):] = [element]
+print(f"Czwarta nowa kopia: {czwarta_nowa_kopia}")
 
 # 11. ZADANIE Z KOLOKWIUM
 #
@@ -494,7 +517,9 @@ element = 50
 #
 # Funkcja powinna zwracać zmodyfikowaną listę.
 
-
+def dodaj_element(lista, element):
+    lista.insert(len(lista), element) #Nie wiem czy chodzilo o dodanie za pomoca innej funkcji czy manualnie
+    return lista
 
 # 12. Przetestuj funkcję dla poniższych danych.
 #
@@ -502,7 +527,11 @@ element = 50
 # [], 10             -> [10]
 # ["A", "B"], "C"    -> ["A", "B", "C"]
 
-
+lista = input("Podaj liste: ").split()
+lista = list(lista)
+element = input("Podaj element: ")
+wynik = dodaj_element(lista, element)
+print(wynik)
 
 # 13. DODATKOWE
 #
@@ -514,7 +543,8 @@ A = [10, 20, 30, 40]
 # Oczekiwany wynik:
 # [10, 20, 100, 30, 40]
 
-
+A[2:2] = [100]
+print(f"Po dodaniu wartosci: {A}")
 
 # 14. DODATKOWE
 #
@@ -525,11 +555,8 @@ A = [10, 20, 30, 40]
 # Oczekiwany wynik:
 # [10, 20, 30, 40]
 
-
-
-
-
-
+A[2:3] = []
+print(f"Po usunieciu wartosci: {A}")
 
 # =========================================================
 # ZADANIE 5 - PĘTLE ZAGNIEŻDŻONE
@@ -540,11 +567,13 @@ n = 4
 
 # 1. Wypisz wszystkie liczby od 1 do n włącznie.
 
-
+for liczba in range(1, n + 1):
+    print(liczba)
 
 # 2. Wypisz wszystkie elementy listy litery.
 
-
+for element in litery:
+    print(element)
 
 # 3. Połącz każdą literę z liczbą 1,
 #    korzystając z konwersji str().
@@ -553,11 +582,13 @@ n = 4
 # p1
 # q1
 
-
+for element in litery:
+    print(element + str(1))
 
 # 4. Wykonaj poprzednie polecenie za pomocą f-string.
 
-
+for element in litery:
+    print(f"{element}1")
 
 # 5. Utwórz dwie zagnieżdżone pętle.
 #
@@ -574,7 +605,9 @@ n = 4
 # 4 p
 # 4 q
 
-
+for liczba in range(1, n + 1):
+    for element in litery:
+        print(element, liczba)
 
 # 6. Połącz literę oraz liczbę w jeden napis.
 #
@@ -588,23 +621,27 @@ n = 4
 # p4
 # q4
 
-
+for liczba in range(1, n + 1):
+    for element in litery:
+        print(element + str(liczba))
 
 # 7. Utwórz pustą listę wynik.
 
-
+wynik = []
 
 # 8. Dodaj wszystkie utworzone napisy do listy.
 #    Wykorzystaj dwie zagnieżdżone pętle.
 
-
+for liczba in range(1, n + 1):
+    for element in litery:
+        wynik.append(element + str(liczba))
 
 # 9. Wypisz listę wynik.
 #
 # Oczekiwany wynik:
 # ["p1", "q1", "p2", "q2", "p3", "q3", "p4", "q4"]
 
-
+print(wynik)
 
 # 10. ZADANIE Z KOLOKWIUM
 #
@@ -616,7 +653,12 @@ n = 4
 # Dla każdego numeru zachowaj kolejność napisów
 # z przekazanej listy.
 
-
+def polacz(lista, n):
+    wynik = []
+    for liczba in range(1, n + 1):
+        for element in lista:
+           wynik.append(element + str(liczba))
+    return wynik
 
 # 11. Przetestuj funkcję dla poniższych danych.
 #
@@ -633,14 +675,27 @@ n = 4
 # [], 4
 # Wynik: []
 
-
+lista = input("Podaj tekst: ").split()
+n = int(input("Podaj liczbe n: "))
+wynik = polacz(lista, n)
+print(f"Wynik: {wynik}")
 
 # 12. Zamień kolejność wykonywania pętli.
 #
 # Oczekiwany wynik:
 # ["p1", "p2", "p3", "p4", "q1", "q2", "q3", "q4"]
 
+def polacz_druga_wersja(lista, n):
+    wynik = []
+    for element in lista:
+        for liczba in range(1, n + 1):
+           wynik.append(element + str(liczba))
+    return wynik
 
+lista = input("Podaj tekst: ").split()
+n = int(input("Podaj liczbe n: "))
+wynik = polacz_druga_wersja(lista, n)
+print(wynik)
 
 # 13. DODATKOWE
 #
@@ -650,9 +705,14 @@ n = 4
 # Oczekiwany wynik:
 # ["p1", "q1", "p2", "q2", "p3", "q3", "p4", "q4"]
 
+def polacz_trzecia_wersja(lista, n):
+        wynik = [element + str(liczba) for liczba in range(1, n + 1) for element in lista]
+        return wynik
 
-
-
+lista = input("Podaj tekst: ").split()
+n = int(input("Podaj liczbe n: "))
+wynik = polacz_trzecia_wersja(lista, n)
+print(wynik)
 
 # =========================================================
 # ZADANIE 6 - PRZENOSZENIE ZER NA KONIEC LISTY
@@ -662,33 +722,45 @@ liczby = [7, 10, 0, 9, 11, 0, 17]
 
 # 1. Wypisz wszystkie elementy listy za pomocą pętli.
 
-
+for element in liczby:
+    print(element)
 
 # 2. Wypisz wyłącznie elementy różne od zera.
 
-
+for element in liczby:
+    if element != 0:
+        print(element)
 
 # 3. Policz liczbę zer za pomocą count().
 
-
+print(liczby.count(0))
 
 # 4. Policz liczbę zer bez używania count().
 #    Wykorzystaj pętlę for oraz instrukcję if.
 #
 # Wynik zapisz w zmiennej liczba_zer.
 
-
+liczba_zer = 0
+for element in liczby:
+    if element == 0:
+        liczba_zer += 1
+print(f"Liczba zer to: {liczba_zer}")
 
 # 5. Utwórz dwie puste listy:
 #    - niezerowe
 #    - zera
 
-
+niezerowe = []
+zera = []
 
 # 6. Za pomocą pętli for i instrukcji if/else
 #    przyporządkuj elementy do odpowiednich list.
 
-
+for element in liczby:
+    if element == 0:
+        zera.append(element)
+    else:
+        niezerowe.append(element)
 
 # 7. Wypisz obie listy.
 #
@@ -696,7 +768,8 @@ liczby = [7, 10, 0, 9, 11, 0, 17]
 # niezerowe = [7, 10, 9, 11, 17]
 # zera = [0, 0]
 
-
+print(f"Niezerowe = {niezerowe}")
+print(f"Zera = {zera}")
 
 # 8. Połącz obie listy tak, aby wszystkie zera
 #    znajdowały się na końcu.
@@ -704,7 +777,7 @@ liczby = [7, 10, 0, 9, 11, 0, 17]
 # Oczekiwany wynik:
 # [7, 10, 9, 11, 17, 0, 0]
 
-
+print(niezerowe + zera)
 
 # 9. Utwórz listę składającą się z pięciu zer
 #    za pomocą operatora mnożenia.
@@ -712,14 +785,16 @@ liczby = [7, 10, 0, 9, 11, 0, 17]
 # Oczekiwany wynik:
 # [0, 0, 0, 0, 0]
 
-
+nowa_lista = [0] * 5 #Nie wiem czy to o cos takiego dokladnie chodzilo
+print(f"Nowa lista to: {nowa_lista}")
 
 # 10. Wykorzystaj zmienną liczba_zer do utworzenia
 #     odpowiedniej liczby zer na końcu listy.
 #
 # Nie wykorzystuj wcześniej utworzonej listy zera.
 
-
+nowa_lista = [0] * liczba_zer
+print(f"Nowa lista to: {nowa_lista}")
 
 # 11. ZADANIE Z KOLOKWIUM
 #
@@ -731,7 +806,16 @@ liczby = [7, 10, 0, 9, 11, 0, 17]
 #
 # Nie używaj sort() ani sorted().
 
-
+def przenies_zera(lista):
+    zero = []
+    niezerowe = []
+    for element in lista:
+        if element == '0': #Nie udalo mi sie zamienic listy na ciag liczb calkowitych stad '0'
+            zero.append(element)
+        else:
+            niezerowe.append(element)
+    wynik = niezerowe + zero
+    return wynik
 
 # 12. Przetestuj funkcję dla poniższych danych.
 #
@@ -750,7 +834,9 @@ liczby = [7, 10, 0, 9, 11, 0, 17]
 # []
 # Wynik: []
 
-
+lista = input("Podaj liste: ").split()
+wynik = przenies_zera(lista)
+print(f"Wynik: {wynik}")
 
 # 13. DODATKOWE
 #
@@ -762,7 +848,15 @@ A = [3, -1, 5, -7, 2, 0, -4]
 # Oczekiwany wynik:
 # [3, 5, 2, 0, -1, -7, -4]
 
-
+mniejsze_od_zera = []
+reszta = []
+for element in A:
+    if element < 0:
+        mniejsze_od_zera.append(element)
+    else:
+        reszta.append(element)
+wynik = reszta + mniejsze_od_zera
+print(wynik)
 
 # 14. DODATKOWE - TRUDNIEJSZE
 #
