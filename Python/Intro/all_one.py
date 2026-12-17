@@ -810,7 +810,7 @@ def przenies_zera(lista):
     zero = []
     niezerowe = []
     for element in lista:
-        if element == '0': #Nie udalo mi sie zamienic listy na ciag liczb calkowitych stad '0'
+        if element == '0' or element == 0: #Nie udalo mi sie zamienic listy na ciag liczb calkowitych stad '0'
             zero.append(element)
         else:
             niezerowe.append(element)
@@ -834,7 +834,7 @@ def przenies_zera(lista):
 # []
 # Wynik: []
 
-lista = input("Podaj liste: ").split()
+lista = [int(x) for x in input("Podaj liste: ").split()]
 wynik = przenies_zera(lista)
 print(f"Wynik: {wynik}")
 
@@ -873,3 +873,33 @@ A = [0, 5, 0, 3, 8, 0, 2, 0, 1]
 
 # Oczekiwany wynik:
 # [5, 3, 8, 2, 1, 0, 0, 0, 0]
+
+
+
+A = [1,2,4,6,8,10]
+
+# stwórz mi liste, która zawiera kwadraty kazdej liczby
+# [warunek/ cos for x in A]
+kwadraty = [ i ** 2 for i in A ]
+
+
+B = [1,2,3,4,5,6,7,8,9,10]
+
+parzyste = [i for i in B if i %2 == 0]
+# samo if - za forem
+# if z else -> przed forem 
+
+liczby = [1, 2, 3, 4, 5, 6]
+
+nieparzyste_kwadraty = [i ** 2 for i in A if i % 2 != 0]
+
+
+wyniki = [10, 45, 50, 82, 30]
+
+#lista status, która jezeli wynik >= 50 to dodaje "zdane" w p.p "poprawa"
+
+status = ["zdane" if ocena >= 50 else "poprawa" for ocena in wyniki]
+
+temperatury = [18, 25, 12, 30, 15, 22]
+
+cieplo_czy_zimno = ["cieplo" if temperatura >= 20 else "zimno" for temperatura in temperatury]
