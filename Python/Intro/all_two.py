@@ -4,10 +4,10 @@
 # =========================================================
 # and - &&
 # or - ||
-# ! 
-# priorytety -> (), not, and, or 
-print(True or False and False) 
-print((True or False) and False) 
+# !
+# priorytety -> (), not, and, or
+print(True or False and False)
+print((True or False) and False)
 
 
 tekst = "Python jest ciekawy ale wymaga praktyki"
@@ -15,7 +15,7 @@ tekst = "Python jest ciekawy ale wymaga praktyki"
 # 1. Sprawdź, czy w tekście występuje słowo "Python".
 
 if "Python" in tekst:
-    print("True") 
+    print("True")
 else:
     print("False")
 
@@ -512,7 +512,7 @@ def analizuj_liczby(tekst):
 
 # 19. Przetestuj funkcję.
 
-print(analizuj_liczby("10 -5 0 20 -10"))
+#print(analizuj_liczby("10 -5 0 20 -10"))
 #
 # Oczekiwany wynik:
 #
@@ -558,22 +558,31 @@ tekst = "ABRACADABRA"
 
 # 1. Wypisz wszystkie litery napisu.
 
+for litera in tekst:
+    print(litera)
 
 # 2. Utwórz zbiór unikatowych liter.
 
+unikatowe_litery = set(tekst)
+print(unikatowe_litery)
 
 # 3. Policz liczbę unikatowych liter.
 
+print(f"Liczba wystapien unikalnych liter: len(unikatowe_litery)")
 
 # 4. Policz wystąpienia litery "A" za pomocą count().
 
+print(f"Liczba wystapien litery 'A': {tekst.count("A")}")
 
 # 5. Policz wystąpienia każdej litery,
 #    wykorzystując zbiór i metodę count().
 
+for element in unikatowe_litery:
+    print(f"Liczba wystapien: {element} wynosi: {tekst.count(element)}")
 
 # 6. Utwórz pusty słownik czestotliwosc.
 
+czestotliwosc = {}
 
 # 7. Za pomocą pętli for oraz instrukcji if/else
 #    zapisz w słowniku liczbę wystąpień każdej litery.
@@ -583,15 +592,24 @@ tekst = "ABRACADABRA"
 # Oczekiwany wynik:
 # {"A": 5, "B": 2, "R": 2, "C": 1, "D": 1}
 
+for litera in tekst:
+    if litera in czestotliwosc:
+        czestotliwosc[litera] += 1
+    else:
+        czestotliwosc[litera] = 1
+print(czestotliwosc)
 
 # 8. Wypisz wszystkie klucze za pomocą keys().
 
+print(czestotliwosc.keys())
 
 # 9. Wypisz wszystkie wartości za pomocą values().
 
+print(czestotliwosc.values())
 
 # 10. Wypisz klucze i wartości za pomocą items().
 
+print(czestotliwosc.items())
 
 # 11. Sprawdź działanie metody get().
 #
@@ -599,17 +617,27 @@ tekst = "ABRACADABRA"
 # Pobierz wartość dla klucza "Z".
 # Pobierz wartość dla klucza "Z" z wartością domyślną 0.
 
+print(f"Wartosc dla klucza 'A': {czestotliwosc.get("A")}")
+print(f"Wartosc dla klucza 'Z': {czestotliwosc.get("Z")}")
+print(f"Wartosc dla klucza 'Z': {czestotliwosc.get("Z", 0)}")
 
 # 12. Utwórz ponownie słownik częstotliwości,
 #     tym razem bez używania instrukcji if/else.
 #
 # Wykorzystaj metodę get().
 
+czestotliwosc = {}
+for litera in tekst:
+    czestotliwosc[litera] = czestotliwosc.get(litera, 0) + 1
+print(czestotliwosc)
 
 # 13. Wypisz litery, które występują więcej niż jeden raz.
 #
 # Oczekiwany wynik:
 # A, B, R
+
+wiecej_niz_raz = [litera for litera, liczba in czestotliwosc.items() if liczba > 1]
+print(", ".join(wiecej_niz_raz))
 
 
 # 14. Wypisz litery, które występują dokładnie jeden raz.
@@ -617,9 +645,12 @@ tekst = "ABRACADABRA"
 # Oczekiwany wynik:
 # C, D
 
+dokladnie_raz = [litera for litera, liczba in czestotliwosc.items() if liczba == 1]
+print(", ".join(dokladnie_raz))
 
 # 15. Znajdź największą wartość w słowniku.
 
+print(f"Najwieksza wartosc w slowniku to: {max(czestotliwosc.values())}")
 
 # 16. Znajdź literę występującą najczęściej.
 #
@@ -628,10 +659,30 @@ tekst = "ABRACADABRA"
 # Oczekiwany wynik:
 # A
 
+max_liczba = 0
+max_litera = ""
+for litera, liczba in czestotliwosc.items():
+    if liczba > max_liczba:
+        max_liczba = liczba
+        max_litera = litera
+print(max_litera)
 
 # 17. Napisz funkcję policz_litery(tekst),
 #     która zwraca słownik częstotliwości liter.
 
+tekst1 = "ABRACADABRA"
+
+def policz_litery(tekst1):
+    czestotliwosc1 = {}
+    for litera1 in tekst1:
+        if litera1 in czestotliwosc1:
+            czestotliwosc1[litera1] += 1
+        else:
+            czestotliwosc1[litera1] = 1
+    return czestotliwosc1
+
+wynik = policz_litery(tekst1)
+print(wynik)
 
 # 18. ZADANIE Z KOLOKWIUM
 #
@@ -649,6 +700,11 @@ tekst = "ABRACADABRA"
 #
 # Funkcja powinna zwracać True lub False.
 
+def anagram_slownik(a, b):
+    if policz_litery(a.lower().replace(" ", "")) == policz_litery(b.lower().replace(" ", "")):
+        return True
+    else:
+        return False
 
 # 19. Przetestuj funkcję.
 
@@ -660,6 +716,14 @@ tekst = "ABRACADABRA"
 # "", ""                 -> True
 # "", "a"                -> False
 
+#wynik = anagram_slownik("kot", "tok")
+#wynik = anagram_slownik("czarny", "narcyz")
+#wynik = anagram_slownik("AAB", "ABB")
+#wynik = anagram_slownik("Roma", "A MOR")
+#wynik = anagram_slownik("Python", "Java")
+#wynik = anagram_slownik("", "")
+wynik = anagram_slownik("", "a")
+print(wynik)
 
 # 20. DODATKOWE
 #
@@ -689,20 +753,29 @@ liczby = [4, 2, 4, 7, 2, 9, 7, 1, 4]
 
 # 1. Wypisz wszystkie elementy listy.
 
+for element in liczby:
+    print(element)
 
 # 2. Zamień listę na zbiór.
 
+zbior = set(liczby)
+print(type(zbior))
 
 # 3. Zamień otrzymany zbiór ponownie na listę.
 
+lista = list(zbior)
+print(type(lista))
 
 # 4. Porównaj kolejność elementów z pierwotną listą.
 #
 # Czy set() gwarantuje zachowanie kolejności?
 
+print(liczby)
+print(lista) #--> NIE
 
 # 5. Utwórz pustą listę wynik.
 
+wynik = []
 
 # 6. Za pomocą pętli for dodawaj do listy wynik
 #    wyłącznie elementy, których jeszcze w niej nie ma.
@@ -712,13 +785,24 @@ liczby = [4, 2, 4, 7, 2, 9, 7, 1, 4]
 # Oczekiwany wynik:
 # [4, 2, 7, 9, 1]
 
+for element in liczby:
+    if element not in wynik:
+        wynik.append(element)
+
+print(wynik)
 
 # 7. Utwórz pusty zbiór widziane.
 
+widziane = []
+widziane = set(widziane)
+print(type(widziane))
 
 # 8. Dodaj do zbioru wszystkie elementy pierwotnej listy
 #    za pomocą pętli for i metody add().
 
+for element in liczby:
+    widziane.add(element)
+print(widziane)
 
 # 9. Rozwiąż zadanie usuwania duplikatów,
 #    wykorzystując jednocześnie listę wynik
@@ -728,10 +812,18 @@ liczby = [4, 2, 4, 7, 2, 9, 7, 1, 4]
 # - dodaj go do listy wynik,
 # - dodaj go do zbioru widziane.
 
+for element in liczby:
+    if element not in zbior:
+        wynik.append(element)
+        widziane.add(element)
+
+print(f"Wynik: {wynik}")
+print(f"Widziane: {widziane}")
 
 # 10. Zastanów się, dlaczego wyszukiwanie elementu
 #     w zbiorze jest zazwyczaj szybsze niż w liście.
 
+#Poniewaz zbior sam w sobie nie zawiera duplikatow?
 
 # 11. ZADANIE Z KOLOKWIUM
 #
@@ -744,6 +836,12 @@ liczby = [4, 2, 4, 7, 2, 9, 7, 1, 4]
 # Funkcja ma zwracać nową listę.
 # Nie modyfikuj listy wejściowej.
 
+def usun_duplikaty(lista):
+    unikalne = []
+    for element in lista:
+        if element not in unikalne:
+            unikalne.append(element)
+    return unikalne
 
 # 12. Przetestuj funkcję.
 
@@ -753,10 +851,20 @@ liczby = [4, 2, 4, 7, 2, 9, 7, 1, 4]
 # ["A", "B", "A", "C"]     -> ["A", "B", "C"]
 # []                       -> []
 
+#lista = input("Podaj liste: ").split()
+#wynik = usun_duplikaty(lista)
+#print(wynik)
 
 # 13. Utwórz słownik przechowujący liczbę wystąpień
 #     każdego elementu pierwotnej listy.
 
+liczba_wystapien = {}
+for cyfra in liczby:
+    if cyfra in liczba_wystapien:
+        liczba_wystapien[cyfra] += 1
+    else:
+        liczba_wystapien[cyfra] = 1
+print(liczba_wystapien)
 
 # 14. Napisz funkcję tylko_unikatowe(lista), która zwraca
 #     elementy występujące dokładnie jeden raz.
@@ -767,6 +875,10 @@ liczby = [4, 2, 4, 7, 2, 9, 7, 1, 4]
 # Wynik:
 # [7, 9]
 
+def tylko_unikatowe(lista):
+    unikatowe = [liczba for liczba in lista if lista.count(liczba) == 1]
+    return unikatowe
+print(tylko_unikatowe([4, 2, 4, 7, 2, 9]))
 
 # 15. Napisz funkcję tylko_duplikaty(lista), która zwraca
 #     elementy występujące więcej niż jeden raz.
@@ -780,6 +892,10 @@ liczby = [4, 2, 4, 7, 2, 9, 7, 1, 4]
 # Wynik:
 # [4, 2]
 
+def tylko_duplikaty(lista):
+    duplikaty = [liczba for liczba in lista if lista.count(liczba) > 1]
+    return usun_duplikaty(duplikaty)
+print(tylko_duplikaty([4, 2, 4, 7, 2, 9]))
 
 # 16. DODATKOWE
 #
@@ -813,29 +929,41 @@ macierz = [
 
 # 1. Wypisz pierwszy wiersz macierzy.
 
+print(macierz[1])
 
 # 2. Wypisz ostatni wiersz macierzy.
 
+print(macierz[len(macierz) - 1])
 
 # 3. Wypisz element 50 za pomocą dwóch indeksów.
 
+print(macierz[1][1])
 
 # 4. Wypisz element 90 na dwa sposoby,
 #    wykorzystując indeksy dodatnie i ujemne.
 
+print(macierz[2][2])
+print(macierz[-1][-1])
 
 # 5. Policz liczbę wierszy macierzy.
 
+print(len(macierz))
 
 # 6. Policz liczbę kolumn macierzy.
 
+print(len(macierz[0]))
 
 # 7. Wypisz każdy wiersz za pomocą pętli for.
 
+for wiersz in macierz:
+    print(wiersz)
 
 # 8. Wypisz wszystkie pojedyncze elementy macierzy
 #    za pomocą dwóch zagnieżdżonych pętli.
 
+for wiersz in macierz:
+    for element in wiersz:
+        print(element)
 
 # 9. Wypisz indeks wiersza, indeks kolumny oraz wartość.
 #
